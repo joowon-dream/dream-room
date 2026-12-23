@@ -30,3 +30,25 @@ ai가 알려주는대로 하기에 명확한 기준이나 길은 없지만 맨�
 버튼에 따라 LED의 on/off 바꾸기
 타이머를 사용하여 LED 작동하기
 PWN으로 LED 밝기 조절하기
+
+## 코드설명
+int main(void)
+{
+    // 1. GPIOA 클럭 활성화
+    *(volatile uint32_t *)0x40023830 |= (1U << 0);
+
+    // 클럭 활성화 반영 확인
+    (void)*(volatile uint32_t *)0x40023830;
+
+    // 2. PA5 핀을 출력 모드로 설정
+    *(volatile uint32_t *)0x40020000 &= ~(3U << 10);
+    *(volatile uint32_t *)0x40020000 |= (1U << 10);
+
+    // 3. PA5에 HIGH 출력 → LED 켜기
+    *(volatile uint32_t *)0x40020018 = (1U << 5);
+
+    // 4. 현재 상태 유지
+    while (1)
+    {
+    }
+}
